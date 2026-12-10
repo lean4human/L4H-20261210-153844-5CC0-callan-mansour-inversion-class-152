@@ -24,6 +24,30 @@
           "value": "该等式回答猜想 1 留下的三项比较之一。这三项共同决定四个长度为三的模式组成的避免类是否恰有 212 个逆序序列 Wilf 等价类。"
         }
       },
+      "review": {
+        "boundary_cases": "Both sets contain the empty word at length zero. A length-three pattern cannot occur at fewer than three entries.",
+        "correspondence": {
+          "conclusion": "For every number of entries, the two finite avoidance sets have the same natural cardinality.",
+          "correspondence": "For nonempty words the paper’s terminal index n corresponds to m = n + 1 entries. The zero-entry instance follows from the empty word on both sides.",
+          "definitions": "The paper uses zero-indexed entry bounds and order-isomorphic subsequences. Lean encodes the same pattern ranks starting at one.",
+          "hypotheses": "Each list has the specified number of entries, meets its positional inversion-sequence bounds, and avoids each forbidden pattern on its side.",
+          "reviewer": "site-review-UoCNmJ8eXLlP4D0ee7_IY9IbLqOTlgz8r4O7hF5i1-0",
+          "scope": "This target covers the complete Class 152 comparison. Class 166, Class 207 and the overall classification count have separate source coordinates.",
+          "source_statement": "The Class 152 bullet of Conjecture 1 on page 2 asserts I-Wilf equivalence of {010,100,102,210} and {011,201,210}."
+        },
+        "dependencies": "The target uses Mathlib list indexing, subsequences, and natural set cardinality. Trureturing supplies the separate positive proof citation.",
+        "domains": "Lengths and entries are natural numbers. Each valid position has finitely many allowed entry values.",
+        "evidence": {
+          "audit_sha256": "39ac7cc66041ea1efd603d8f1b9502efcc070c3dc13638288795d5e3060d3830",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0d24579f95ca742ae346afd6584b15f1b8241ebf3e712d93ff0a969063f2b60b"
+        },
+        "nonvacuity": "Every length admits the all-zero word in both sets. Each set is finite by the entry bounds.",
+        "preparer": "site-publication-dfd0574bae9e162715d3bc827f0a0a0069cfff00",
+        "reviewer": "site-review-UoCNmJ8eXLlP4D0ee7_IY9IbLqOTlgz8r4O7hF5i1-0",
+        "source_sha256": "09f36c3b08b629804b2d3acaf05c32b3f19f93a4c721bac873d42c41a78ff787",
+        "target_digest": "ef0a3f97482ccace2e4f14390a05269928aa78a4e54147c8034ac675f7694435"
+      },
       "source": {
         "authors": [
           "David Callan",
@@ -35,7 +59,7 @@
         "revision": "dfd0574bae9e162715d3bc827f0a0a0069cfff00",
         "sha256": "09f36c3b08b629804b2d3acaf05c32b3f19f93a4c721bac873d42c41a78ff787"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ef0a3f97482ccace2e4f14390a05269928aa78a4e54147c8034ac675f7694435"
     }
   }
