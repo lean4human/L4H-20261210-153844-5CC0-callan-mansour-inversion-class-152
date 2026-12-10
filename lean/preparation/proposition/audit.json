@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero forces the first entry to be zero for a nonempty word. The empty list has no entry bound to check.",
+      "clause": "inversion-sequence",
+      "conclusion": "The counted words satisfy exactly the entry bounds in the paper’s inversion-sequence definition.",
+      "definitions": "An inversion sequence is a list of natural numbers of the prescribed length with each entry at most its position.",
+      "dependencies": "List.getD reads the actual entry because the quantified index is strictly below the list length.",
+      "hypotheses": "The paper uses integer entries with a lower bound of zero. Lean expresses the lower bound by taking entries in ℕ.",
+      "nonvacuity": "The all-zero word meets the bound at every length, and each position has exactly its index plus one choices.",
+      "quantifiers": "The defining bound covers every zero-based position strictly below the word length.",
+      "scope_and_credit": "The entry bounds come from the abstract and Section 1 on page 1 of Callan and Mansour.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A three-entry sublist has no occurrence in a word of fewer than three entries.",
+      "clause": "pattern-occurrence",
+      "conclusion": "An occurrence is an order-isomorphic three-entry subsequence with the strict comparisons and ties in the paper.",
+      "definitions": "List.Sublist selects strictly increasing positions. Repeated ranks choose the same value, and different ranks choose strictly ordered values.",
+      "dependencies": "Every used rank value itself occurs in the mapped sublist. This supplies the target’s membership condition for the contiguous ranks.",
+      "hypotheses": "Every written pattern has three digits and uses all ranks from zero to its largest digit. Incrementing each digit gives the Lean rank list.",
+      "nonvacuity": "For example [0, 1, 0] is an inversion sequence that contains 010 through the selected rank values zero and one.",
+      "quantifiers": "The existential assignment chooses one value per rank. Every consecutive pair of used ranks must have strictly increasing values.",
+      "scope_and_credit": "Section 1 on page 1 defines order-isomorphism by comparisons and ties and uses it to define subsequence containment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero the empty word satisfies all exclusions because each forbidden pattern has three entries.",
+      "clause": "avoidance",
+      "conclusion": "The conjunctive exclusions give the intersection of the individual pattern-avoidance sets.",
+      "definitions": "The set consists of words of the prescribed length that meet the entry bounds and avoid the specified patterns.",
+      "dependencies": "The avoidance predicate uses the positional inversion-sequence bound and the separately defined sublist occurrence test.",
+      "hypotheses": "Membership in the given pattern list determines the individual exclusions and corresponds to membership in the paper’s set of patterns.",
+      "nonvacuity": "The all-zero word belongs to both sets at every length because every forbidden pattern uses at least two distinct ranks.",
+      "quantifiers": "For each fixed length, the predicate on a word demands absence of every member of the forbidden list.",
+      "scope_and_credit": "This is the intersection over a basis of forbidden patterns in Section 1 of Callan and Mansour.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The abstract includes n = 0 and the Section 1 display reads n ≠ 0. At n = 0 each set contains just [0].",
+      "clause": "terminal-index",
+      "conclusion": "The two length conventions quantify over the same nonempty words with the same entry bounds at each corresponding size.",
+      "definitions": "The paper writes e_0 through e_n. The frozen statement writes e_0 through e_{m-1}.",
+      "dependencies": "The correspondence uses the paper’s indexed word and the frozen requirement that word.length equal the chosen length.",
+      "hypotheses": "The conversion n = m − 1 is for positive entry counts so the final index exists.",
+      "nonvacuity": "The reported numerical check through n = 13 includes words of 14 entries in the frozen convention.",
+      "quantifiers": "Each nonempty word has a unique final index n. Its length m in entries is n plus one.",
+      "scope_and_credit": "Page 1 sets the indexing convention. Page 2 states the finite numerical check after Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The frozen manuscript makes the zero-entry convention explicit. A word e_0 through e_n in the paper has at least one entry.",
+      "clause": "empty-word",
+      "conclusion": "Both sets therefore consist of the empty list alone and both natural cardinalities are one.",
+      "definitions": "At length zero the only list of natural numbers with the required length is the empty list.",
+      "dependencies": "The equality at length zero follows from the list length constraint and the sublist occurrence condition.",
+      "hypotheses": "All forbidden patterns have three entries and their occurrences require sublists of that length.",
+      "nonvacuity": "The empty list itself witnesses membership in each of the counted sets at length zero.",
+      "quantifiers": "The universal Lean length includes zero and therefore includes equality of the two zero-length counts.",
+      "scope_and_credit": "The frozen empty-word case is a true boundary instance in the entry-count formulation of the same comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-length counts are one, and below three entries neither basis can impose a pattern exclusion.",
+      "clause": "class-152-equality",
+      "conclusion": "The conclusion is the positive equality of the two natural cardinalities in the Class 152 bullet of Conjecture 1.",
+      "definitions": "Set.ncard counts each finite avoider set. The left basis is 010, 100, 102, 210 and the right basis is 011, 201, 210 with one added to each rank digit.",
+      "dependencies": "The conclusion uses the frozen occurrence and avoidance definitions and the natural cardinality of finite sets from Mathlib.",
+      "hypotheses": "Each counted word must have the chosen length, meet its positional entry bounds, and avoid every pattern on its own side.",
+      "nonvacuity": "The bounded entries allow at most the factorial of the entry count possible words. Each set contains the all-zero word.",
+      "quantifiers": "The outer binder covers every natural entry count. Positive counts give the paper’s universal comparison after shifting the final index.",
+      "scope_and_credit": "Callan and Mansour posed the comparison and checked up to terminal index 13. The saved Trureturing theorem citation covers all lengths.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0d24579f95ca742ae346afd6584b15f1b8241ebf3e712d93ff0a969063f2b60b",
+  "repository": "lean4human/L4H-20261210-153844-5CC0-callan-mansour-inversion-class-152",
+  "reviewer_operation": "site-review-UoCNmJ8eXLlP4D0ee7_IY9IbLqOTlgz8r4O7hF5i1-0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The Class 152 bullet on page 2 and the page 1 definitions give the whole obligation. The frozen manuscript preserves both forbidden bases, the order-isomorphic subsequence with ties, the positional bounds, and equality at all lengths. The last-index conversion and the empty-word case account for the boundaries. Table 1 marks the comparison as open in this version. Theorem 2 identifies its redundant four-pattern representatives. The other conjecture bullets and the Class 169 formula problem have separate coordinates.",
+  "source_digest": "09f36c3b08b629804b2d3acaf05c32b3f19f93a4c721bac873d42c41a78ff787",
+  "target_id": "proposition"
+}

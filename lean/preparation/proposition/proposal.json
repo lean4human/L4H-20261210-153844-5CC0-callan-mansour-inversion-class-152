@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An inversion sequence with $m$ entries is a word $e_0,\\ldots,e_{m-1}$ of integers with $0 \\le e_i \\le i$ for every $0 \\le i < m$.",
+      "id": "inversion-sequence",
+      "lean_fragment": "{word | word.length = length ∧\n    (∀ i < word.length, word.getD i 0 ≤ i) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A pattern occurs if some subsequence of three entries at strictly increasing positions has the same strict comparisons and equalities as the three digits of the pattern.",
+      "id": "pattern-occurrence",
+      "lean_fragment": "def CallanMansourClass152.occurs (pattern word : List ℕ) : Prop :=\n  let ranks := pattern.foldr max 0\n  ∃ value : ℕ → ℕ,\n    (∀ i, 1 ≤ i → i < ranks → value i < value (i + 1)) ∧\n    (∀ i, 1 ≤ i → i ≤ ranks → value i ∈ word) ∧\n    (pattern.map value).Sublist word",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m \\ge 0$ let $\\mathrm{Av}_m(B)$ be the set of inversion sequences with $m$ entries that avoid every pattern in $B$.",
+      "id": "avoidance",
+      "lean_fragment": "def CallanMansourClass152.avoiders (length : ℕ) (patterns : List (List ℕ)) : Set (List ℕ) :=\n  {word | word.length = length ∧\n    (∀ i < word.length, word.getD i 0 ≤ i) ∧\n    ∀ pattern ∈ patterns, ¬ CallanMansourClass152.occurs pattern word}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonempty word, the paper writes $n=m-1$ for the last index.",
+      "id": "terminal-index",
+      "lean_fragment": "∀ length : ℕ,\n    (CallanMansourClass152.avoiders length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $m=0$ both avoidance sets consist of the empty word.",
+      "id": "empty-word",
+      "lean_fragment": "∀ length : ℕ,\n    (CallanMansourClass152.avoiders length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$|\\mathrm{Av}_m(\\{010,100,102,210\\})| = |\\mathrm{Av}_m(\\{011,201,210\\})|.$$",
+      "id": "class-152-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ length : ℕ,\n    (CallanMansourClass152.avoiders length [[1, 2, 1], [2, 1, 1], [2, 1, 3], [3, 2, 1]]).ncard =\n      (CallanMansourClass152.avoiders length [[1, 2, 2], [3, 1, 2], [3, 2, 1]]).ncard",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dfd0574bae9e162715d3bc827f0a0a0069cfff00",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target counts both finite avoidance sets at every number of entries. It encodes the patterns by one-based ranks and includes the empty sequence at length zero.",
+      "credit": "David Callan and Toufik Mansour posed the Class 152 comparison in Conjecture 1 of their 2023 paper. Trureturing later proved it at every length in InversionSeqClass152.result.",
+      "motivation": "The Class 152 comparison is one of the three cases Callan and Mansour left open while bounding the number of I-Wilf classes of four-element sets of length-three patterns.",
+      "statement": "For $m \\ge 0$ let $\\mathrm{Av}_m(B)$ be the set of inversion sequences with $m$ entries that avoid every pattern in $B$. Prove that the Class 152 equality holds for every $m \\ge 0$.\n\n$$|\\mathrm{Av}_m(\\{010,100,102,210\\})| = |\\mathrm{Av}_m(\\{011,201,210\\})|.$$",
+      "title": "Callan–Mansour Class 152 inversion sequence conjecture"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题对每个项数比较两个有限避免集合的基数。两侧模式改用从一开始的秩，零项时两侧各含一个空序列。",
+      "credit": "David Callan 与 Toufik Mansour 在 2023 年论文的猜想 1 中提出第 152 类的比较。Trureturing 随后在 InversionSeqClass152.result 中证明所有长度的等式。",
+      "motivation": "Callan 与 Mansour 给出了四个长度为三的模式所组成的集合的逆序序列 Wilf 等价类数的上下界。第 152 类是论文留下的三项比较之一。",
+      "statement": "对每个 $m \\ge 0$，记 $\\mathrm{Av}_m(B)$ 为含 $m$ 项且避免 $B$ 中所有模式的逆序序列集合。证明第 152 类的等式对所有 $m \\ge 0$ 成立。\n\n$$|\\mathrm{Av}_m(\\{010,100,102,210\\})| = |\\mathrm{Av}_m(\\{011,201,210\\})|.$$",
+      "title": "Callan–Mansour 逆序序列第 152 类猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153844-5CC0-callan-mansour-inversion-class-152",
+  "review_scope": {
+    "boundary_cases": "Both sets contain the empty word at length zero. A length-three pattern cannot occur at fewer than three entries.",
+    "correspondence": {
+      "conclusion": "For every number of entries, the two finite avoidance sets have the same natural cardinality.",
+      "correspondence": "For nonempty words the paper’s terminal index n corresponds to m = n + 1 entries. The zero-entry instance follows from the empty word on both sides.",
+      "definitions": "The paper uses zero-indexed entry bounds and order-isomorphic subsequences. Lean encodes the same pattern ranks starting at one.",
+      "hypotheses": "Each list has the specified number of entries, meets its positional inversion-sequence bounds, and avoids each forbidden pattern on its side.",
+      "reviewer": "site-review-UoCNmJ8eXLlP4D0ee7_IY9IbLqOTlgz8r4O7hF5i1-0",
+      "scope": "This target covers the complete Class 152 comparison. Class 166, Class 207 and the overall classification count have separate source coordinates.",
+      "source_statement": "The Class 152 bullet of Conjecture 1 on page 2 asserts I-Wilf equivalence of {010,100,102,210} and {011,201,210}."
+    },
+    "dependencies": "The target uses Mathlib list indexing, subsequences, and natural set cardinality. Trureturing supplies the separate positive proof citation.",
+    "domains": "Lengths and entries are natural numbers. Each valid position has finitely many allowed entry values.",
+    "nonvacuity": "Every length admits the all-zero word in both sets. Each set is finite by the entry bounds.",
+    "preparer": "site-publication-dfd0574bae9e162715d3bc827f0a0a0069cfff00",
+    "reviewer": "site-review-UoCNmJ8eXLlP4D0ee7_IY9IbLqOTlgz8r4O7hF5i1-0",
+    "source_sha256": "09f36c3b08b629804b2d3acaf05c32b3f19f93a4c721bac873d42c41a78ff787",
+    "target_digest": "ef0a3f97482ccace2e4f14390a05269928aa78a4e54147c8034ac675f7694435"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Callan",
+      "Toufik Mansour"
+    ],
+    "locator": "David Callan and Toufik Mansour, Inversion Sequences Avoiding Quadruple Length-3 Patterns, Integers 23 (2023), #A78, DOI 10.5281/zenodo.8399694, §1, p. 2, Conjecture 1, Class 152.",
+    "path": "README.md",
+    "prior_credit": "Callan and Mansour posed the equality and checked it through their index $n=13$. Trureturing subsequently proved the equality at every length in InversionSeqClass152.result.",
+    "revision": "dfd0574bae9e162715d3bc827f0a0a0069cfff00",
+    "sha256": "09f36c3b08b629804b2d3acaf05c32b3f19f93a4c721bac873d42c41a78ff787"
+  },
+  "source_digest": "09f36c3b08b629804b2d3acaf05c32b3f19f93a4c721bac873d42c41a78ff787",
+  "sources": {
+    "README.md": {
+      "sha256": "09f36c3b08b629804b2d3acaf05c32b3f19f93a4c721bac873d42c41a78ff787"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.GetD\nimport Mathlib.Data.Set.Card\n\n/-- Select increasing values by rank and read them along a subsequence. -/\ndef CallanMansourClass152.occurs (pattern word : List ℕ) : Prop :=\n  let ranks := pattern.foldr max 0\n  ∃ value : ℕ → ℕ,\n    (∀ i, 1 ≤ i → i < ranks → value i < value (i + 1)) ∧\n    (∀ i, 1 ≤ i → i ≤ ranks → value i ∈ word) ∧\n    (pattern.map value).Sublist word\n\n/-- Counted words have entries bounded by their zero-based positions. -/\ndef CallanMansourClass152.avoiders (length : ℕ) (patterns : List (List ℕ)) : Set (List ℕ) :=\n  {word | word.length = length ∧\n    (∀ i < word.length, word.getD i 0 ≤ i) ∧\n    ∀ pattern ∈ patterns, ¬ CallanMansourClass152.occurs pattern word}\n\n/-- Callan and Mansour, Conjecture 1, Class 152. Pattern ranks start at one. -/\ndef wishpool_target_prop : Prop :=\n  ∀ length : ℕ,\n    (CallanMansourClass152.avoiders length [[1, 2, 1], [2, 1, 1], [2, 1, 3], [3, 2, 1]]).ncard =\n      (CallanMansourClass152.avoiders length [[1, 2, 2], [3, 1, 2], [3, 2, 1]]).ncard\n",
+    "state": "preparing",
+    "target_digest": "ef0a3f97482ccace2e4f14390a05269928aa78a4e54147c8034ac675f7694435"
+  },
+  "target_id": "proposition"
+}
