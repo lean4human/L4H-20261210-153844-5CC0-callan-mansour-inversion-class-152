@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153844-5CC0-callan-mansour-inversion-class-152",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $m \\ge 0$ let $\\mathrm{Av}_m(B)$ be the set of inversion sequences with $m$ entries that avoid every pattern in $B$. Prove that the Class 152 equality holds for every $m \\ge 0$.\n\n$$|\\mathrm{Av}_m(\\{010,100,102,210\\})| = |\\mathrm{Av}_m(\\{011,201,210\\})|.$$",
+          "title": "Callan–Mansour Class 152 inversion sequence conjecture",
+          "value": "This equality resolves one of the three comparisons in Conjecture 1 that determine whether the classification of quadruples of length-three inversion sequence patterns has exactly 212 I-Wilf classes."
+        },
+        "zh": {
+          "statement": "对每个 $m \\ge 0$，记 $\\mathrm{Av}_m(B)$ 为含 $m$ 项且避免 $B$ 中所有模式的逆序序列集合。证明第 152 类的等式对所有 $m \\ge 0$ 成立。\n\n$$|\\mathrm{Av}_m(\\{010,100,102,210\\})| = |\\mathrm{Av}_m(\\{011,201,210\\})|.$$",
+          "title": "Callan–Mansour 逆序序列第 152 类猜想",
+          "value": "该等式回答猜想 1 留下的三项比较之一。这三项共同决定四个长度为三的模式组成的避免类是否恰有 212 个逆序序列 Wilf 等价类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David Callan",
+          "Toufik Mansour"
+        ],
+        "locator": "David Callan and Toufik Mansour, Inversion Sequences Avoiding Quadruple Length-3 Patterns, Integers 23 (2023), #A78, DOI 10.5281/zenodo.8399694, §1, p. 2, Conjecture 1, Class 152.",
+        "path": "README.md",
+        "prior_credit": "Callan and Mansour posed the equality and checked it through their index $n=13$. Trureturing subsequently proved the equality at every length in InversionSeqClass152.result.",
+        "revision": "dfd0574bae9e162715d3bc827f0a0a0069cfff00",
+        "sha256": "09f36c3b08b629804b2d3acaf05c32b3f19f93a4c721bac873d42c41a78ff787"
+      },
+      "state": "preparing",
+      "target_digest": "ef0a3f97482ccace2e4f14390a05269928aa78a4e54147c8034ac675f7694435"
+    }
+  }
 }
